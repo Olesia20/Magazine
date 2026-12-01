@@ -1,5 +1,4 @@
 import diorImage from "../../../assets/images/diorImage.jpeg";
-import MagazinePage from "../pages/MagazinePage";
 import translation from "../../../translation/translation";
 import "./CenteredImageWrap.css";
 
@@ -7,7 +6,7 @@ function CenteredImageWrap({ pageNumber, side = "right", language }) {
   const t = translation[language];
   return (
     <div className={`magazine-page-content centered-image-wrap ${language}`}>
-      <MagazinePage subtitle="CHRISTIAN DIOR STORY" />
+      <p className="page-subtitlle">CHRISTIAN DIOR STORY</p>
       <p className="wrap-top-text">
         {language === "en" ? (
           <>
