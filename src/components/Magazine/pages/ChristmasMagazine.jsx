@@ -5,6 +5,7 @@ import "./ChristmasMagazine.css";
 import ChristmasCover from "./ChristmasCover";
 import PageSheet from "../PageSheet";
 import ChristmasIntroduction from "./ChristmasIntroduction";
+import ChristmasPage4 from "./ChristmasPage4";
 
 function ChristmasPage({ subtitle, title, description, pageNumber, language }) {
   return (
@@ -62,15 +63,7 @@ function ChristmasMagazine({ language, onHome }) {
     {
       id: 2,
       front: <ChristmasIntroduction language={language} pageNumber={3} />,
-      back: (
-        <ChristmasPage
-          subtitle="OUR HERITAGE"
-          title="A Time of Wonder"
-          description="Christmas in Ukraine is a celebration filled with symbols, memories and traditions passed from one generation to another."
-          pageNumber={4}
-          language={language}
-        />
-      ),
+      back: <ChristmasPage4 language={language} pageNumber={4} />,
     },
     {
       id: 3,

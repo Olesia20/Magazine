@@ -23,7 +23,17 @@ function App() {
   useEffect(() => {
     localStorage.setItem("language", language);
   }, [language]);
-
+  const handleOpenIssue = (issue) => {
+    if (issue === "christmas") {
+      localStorage.setItem("christmasCurrentPage", "0");
+      localStorage.setItem("christmasMobilePage", "0");
+    }
+    if (issue === "dior") {
+      localStorage.setItem("currentPage", "0");
+      localStorage.setItem("mobilePage", "0");
+    }
+    setActiveIssue(issue);
+  };
   return (
     <div className="app">
       <Header
@@ -33,7 +43,7 @@ function App() {
       />
       {activeIssue === null ? (
         <Home
-          onOpenIssue={setActiveIssue}
+          onOpenIssue={handleOpenIssue}
           language={language}
           setLanguage={setLanguage}
         />
@@ -58,7 +68,7 @@ function App() {
       <Footer
         language={language}
         setLanguage={setLanguage}
-        onOpenIssue={setActiveIssue}
+        onOpenIssue={handleOpenIssue}
         onHome={() => setActiveIssue(null)}
       />
     </div>
